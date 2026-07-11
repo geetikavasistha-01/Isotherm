@@ -1,0 +1,4 @@
+version: '3.8'
+
+services:
+  # Services to be defined in subsequent steps (FastAPI backend, Streamlit dashboard, etc.)

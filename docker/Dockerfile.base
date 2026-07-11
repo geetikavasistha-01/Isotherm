@@ -1,0 +1,55 @@
+# ==========================================
+# Dockerfile.base - Multi-Stage Build
+# This serves as the base geospatial + ML image.
+# PyTorch is omitted to keep the base image lightweight;
+# it will be installed separately in Step 4 for modeling.
+# ==========================================
+
+# Stage 1: Builder
+FROM python:3.11-slim AS builder
+
+WORKDIR /app
+
+# Install system dependencies needed for compiling geospatial python packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    gdal-bin \
+    libgdal-dev \
+    proj-bin \
+    libproj-dev \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv package manager
+ADD https://astral.sh/uv/install.sh /uv-bootstrap.sh
+RUN sh /uv-bootstrap.sh && mv /root/.local/bin/uv /usr/local/bin/uv
+
+# Copy dependency definition and lockfile
+COPY pyproject.toml uv.lock ./
+
+# Install python dependencies into system-wide site-packages
+# installing base + geospatial, ml, api groups (torch is not in pyproject.toml yet)
+RUN uv pip install --system --no-cache-dir -r pyproject.toml \
+    --extra geospatial \
+    --extra ml \
+    --extra api
+
+# Stage 2: Final Runtime Base Image
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install runtime shared libraries for GDAL and PROJ
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gdal-bin \
+    libgdal-dev \
+    proj-bin \
+    libproj-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy installed site-packages and binaries from builder stage
+COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=builder /usr/local/bin /usr/local/bin
+
+# Environment variables for geospatial libraries
+ENV PROJ_DIR=/usr

@@ -1,5 +1,10 @@
 import os
 import pytest
+
+# Skip module if dependencies are missing (e.g. in basic CI collect-only environment)
+pydantic = pytest.importorskip("pydantic")
+pydantic_settings = pytest.importorskip("pydantic_settings")
+
 from pydantic import ValidationError
 from config.settings import Settings
 

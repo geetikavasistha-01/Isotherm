@@ -3,6 +3,13 @@ import zipfile
 import io
 import json
 import pytest
+
+# Skip module if dependencies are missing (e.g. in basic CI collect-only environment)
+np = pytest.importorskip("numpy")
+rasterio = pytest.importorskip("rasterio")
+ee = pytest.importorskip("ee")
+gpd = pytest.importorskip("geopandas")
+
 from unittest.mock import patch, MagicMock
 import numpy as np
 import rasterio

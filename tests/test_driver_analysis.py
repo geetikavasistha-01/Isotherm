@@ -1,6 +1,14 @@
 import os
 import json
 import pytest
+
+# Skip module if dependencies are missing (e.g. in basic CI collect-only environment)
+np = pytest.importorskip("numpy")
+pd = pytest.importorskip("pandas")
+rasterio = pytest.importorskip("rasterio")
+xgboost = pytest.importorskip("xgboost")
+shap = pytest.importorskip("shap")
+
 import numpy as np
 import pandas as pd
 import rasterio

@@ -1,6 +1,13 @@
 import os
 import json
 import pytest
+
+# Skip module if dependencies are missing (e.g. in basic CI collect-only environment)
+np = pytest.importorskip("numpy")
+rasterio = pytest.importorskip("rasterio")
+gpd = pytest.importorskip("geopandas")
+shapely = pytest.importorskip("shapely")
+
 import numpy as np
 import rasterio
 from rasterio.transform import from_origin

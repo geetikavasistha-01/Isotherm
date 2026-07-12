@@ -20,7 +20,8 @@ geospatial = [
 ]
 ml = [
     "xgboost>=1.7.0",
-    "shap>=0.42.0"
+    "shap>=0.42.0",
+    "torch>=2.0.0"
 ]
 api = [
     "fastapi>=0.100.0",

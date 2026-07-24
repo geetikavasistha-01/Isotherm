@@ -1,4 +1,4 @@
-# 🌡️ Isotherm
+#  Isotherm
 
 **A physics-informed geospatial AI system for detecting urban heat islands and optimizing cooling interventions across Indian cities.**
 

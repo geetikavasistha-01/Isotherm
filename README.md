@@ -3,6 +3,7 @@
 **A physics-informed geospatial AI system for detecting urban heat islands and optimizing cooling interventions across Indian cities.**
 
 > Cities are getting hotter, and not evenly. Concrete, traffic, and vanishing green cover turn some neighborhoods into heat traps while others stay livable. Isotherm exists to find those traps — and model what actually cools them down.
+<img width="1536" height="1024" alt="isotherm image 2" src="https://github.com/user-attachments/assets/ff2281a6-3be1-404a-aab9-17899aa69769" />
 
 ---
 
@@ -30,28 +31,8 @@ Pure black-box CNNs are good at spotting *where* it's hot, but bad at explaining
 
 Isotherm is built as a polyglot system — each layer chosen for what it's actually good at, not for stack purity:
 
-```
-┌─────────────────────────────────────────────────────┐
-│  Data Layer                                          │
-│  Sentinel-2 (Google Earth Engine) · ERA5 climate data │
-└───────────────────────┬───────────────────────────────┘
-                         │
-┌────────────────────────▼───────────────────────────┐
-│  ML Service — FastAPI (Python)                      │
-│  CNN-LSTM · physics-informed loss terms              │
-│  Async ingestion pipeline for ERA5 + Sentinel-2      │
-└────────────────────────┬───────────────────────────┘
-                         │
-┌────────────────────────▼───────────────────────────┐
-│  Backend — Node / Express                            │
-│  Orchestration, API layer, Postgres persistence       │
-└────────────────────────┬───────────────────────────┘
-                         │
-┌────────────────────────▼───────────────────────────┐
-│  Frontend — React                                     │
-│  Interactive heat maps, intervention simulator        │
-└───────────────────────────────────────────────────────┘
-```
+<img width="1309" height="1201" alt="isotherm image" src="https://github.com/user-attachments/assets/8a27db6c-30f2-4295-80e0-c8e362fbaf96" />
+
 
 **Why FastAPI + Node instead of one or the other?** Python's geospatial/ML ecosystem (rasterio, GEE SDK, PyTorch) is unmatched for the model layer, but Node/Express is a better fit for orchestrating API traffic and talking to Postgres at the application layer. Isotherm runs both, deliberately — a pattern I wrote about in more depth on [my blog](#), using this project as the working example.
 

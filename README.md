@@ -34,7 +34,7 @@ Isotherm is built as a polyglot system — each layer chosen for what it's actua
 <img width="1309" height="1201" alt="isotherm image" src="https://github.com/user-attachments/assets/8a27db6c-30f2-4295-80e0-c8e362fbaf96" />
 
 
-**Why FastAPI + Node instead of one or the other?** Python's geospatial/ML ecosystem (rasterio, GEE SDK, PyTorch) is unmatched for the model layer, but Node/Express is a better fit for orchestrating API traffic and talking to Postgres at the application layer. Isotherm runs both, deliberately — a pattern I wrote about in more depth on [my blog](#), using this project as the working example.
+**Why FastAPI + Node instead of one or the other?** Python's geospatial/ML ecosystem (rasterio, GEE SDK, PyTorch) is unmatched for the model layer, but Node/Express is a better fit for orchestrating API traffic and talking to Postgres at the application layer. Isotherm runs both, deliberately — a pattern I wrote about in more depth on blog using this project as the working example.
 
 ---
 

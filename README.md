@@ -79,4 +79,4 @@ I care about climate tech and where machine learning can do more than make a pre
 
 ## Get in Touch
 
-Building something similar, spotted a bug, or just want to talk urban climate + ML? Reach out — I'm always up for that conversation.
+Building something similar, spotted a bug, or just want to talk urban climate + ML? Reach out . I'm always up for that conversation.
